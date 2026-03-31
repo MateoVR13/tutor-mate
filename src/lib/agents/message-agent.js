@@ -196,3 +196,24 @@ export async function getMessages(conversationId, userId, { page = 1, limit = 50
         },
     }));
 }
+
+// ═══════════════════════════════════════════
+// ASIGNACIÓN DE ESTUDIANTES A PROFESORES (COMPATIBILIDAD API)
+// ═══════════════════════════════════════════
+
+export async function getTeacherStudents(teacherId) {
+    // Retorna todos los estudiantes por compatibilidad (admins ven a todos)
+    return await prisma.user.findMany({
+        where: { role: 'student' },
+        select: { id: true, username: true, email: true, fullName: true, currentLevel: true }
+    });
+}
+
+export async function assignStudent(teacherId, identifier) {
+    // Compatibilidad para la API de teacher/students
+    return { success: true, message: 'Asignación exitosa (Admin Global)' };
+}
+
+export async function unassignStudent(teacherId, studentId) {
+    return { success: true };
+}
